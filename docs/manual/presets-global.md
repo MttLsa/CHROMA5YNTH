@@ -17,16 +17,14 @@
   per arrivare a −14 LUFS short-term max, mai sopra −1 dBTP (nei Multi NOTE ASSIGN ogni synth è livellato da solo): **Preset Trim** (Multi, sommato al Master Volume) e
   **Trim** del Layer (Layer preset, dopo le Layer FX). Strumento: `tools/presetnorm` (vedi `presets/README.md`).
 
-## Undo/Redo, A/B, Randomize, Init
+## Undo/Redo, A/B, Init
 - **Undo/Redo**: ogni modifica (anche dei parametri interni dei Layer) diventa un passo dopo 0.4 s di inattività;
-  caricamento preset, A/B, Randomize e Init sono annullabili. Le impostazioni globali sono escluse.
+  caricamento preset, A/B e Init sono annullabili. Le impostazioni globali sono escluse.
 - **A/B**: due stati indipendenti; B alla prima apertura è una copia di A. **A>B** copia lo stato corrente nell'altro slot.
-- **Randomize** (quantità con lo slider): globale (Layer accesi + Master FX), Layer, oppure sezione (es. "Layer · Filter",
-  "Analog" = tutte le sezioni Analog, "Master FX · Reverb"). Mai toccati: Master Volume, polifonia, Scale, MPE,
-  Global, Macro, Automation Slot, On/Engine/Volume/Mute/Solo/Transpose/range dei Layer; "Layer · Voice" e
-  "Layer · Performance" solo se scelte esplicitamente come sezione.
 - **Init**: riporta ai default **solo il synth selezionato** (resta acceso/spento com'era); gli altri 11 synth, Master,
   impostazioni globali e mappature MIDI non cambiano.
+- **Init All**: riporta ai valori di fabbrica **tutti i parametri**: i 12 synth, Master, Macro, Automation Slot,
+  impostazioni Global (Master Tune, oversampling, MPE), tuning e mappature MIDI learn. Undo ripristina il patch, non le impostazioni Global.
 
 ## MIDI learn
 - Clic destro su un controllo → *MIDI Learn*, poi muovere un controller: il CC (qualsiasi canale) viene assegnato.

@@ -69,12 +69,8 @@ ChromaEditor::ChromaEditor (ChromaProcessor& p) : AudioProcessorEditor (p), proc
     tool (aButton, "Confronto A/B: stato A.", [this] { proc.selectAB (0); });
     tool (bButton, "Confronto A/B: stato B (alla prima apertura copia di A).", [this] { proc.selectAB (1); });
     tool (copyAbButton, "Copia lo stato corrente nell'altro slot A/B.", [this] { proc.getHistory().copyActiveToOther(); });
-    tool (randomButton, utf8 ("Randomizza: globale, Layer o sezione, con la quantità indicata dallo slider."), [this] { showRandomMenu(); });
-    randomAmount.setRange (0.0, 1.0, 0.01);
-    randomAmount.setValue (0.5, juce::dontSendNotification);
-    randomAmount.setTooltip (utf8 ("Quantità di randomizzazione (0–100%)."));
-    root.addAndMakeVisible (randomAmount);
     tool (initButton, "Riporta il synth selezionato ai valori iniziali (gli altri 11 synth non cambiano).", [this] { proc.initLayer (ctx.layer); });
+    tool (initAllButton, "Riporta TUTTI i parametri ai valori di fabbrica: 12 synth, Master, macro, automazioni, impostazioni Global, tuning e mappature MIDI (Undo ripristina il patch, non le impostazioni Global).", [this] { proc.initAll (false); });
     tool (tuningButton, "Microtuning: carica un file .scl (con .kbm opzionale) o .tun.", [this] { showTuningMenu(); });
     tool (midiButton, "Mappature MIDI learn: salva, carica, cancella.", [this] { showMidiMenu(); });
 
@@ -205,20 +201,18 @@ void ChromaEditor::layoutRoot()
     auto bar = juce::Rectangle<int> (m, style::titleH, W - 2 * m, toolbarH).reduced (0, 4);
     auto place = [&bar] (juce::Component& c, int w) { c.setBounds (bar.removeFromLeft (w)); bar.removeFromLeft (4); };
     place (presetsButton, 76);
-    for (auto* c : std::initializer_list<juce::Component*> { &midiButton, &tuningButton, &initButton })
+    for (auto* c : std::initializer_list<juce::Component*> { &midiButton, &tuningButton, &initButton, &initAllButton })
     {
         c->setBounds (bar.removeFromRight (64));
         bar.removeFromRight (4);
     }
-    const int fixed = 2 * 56 + 3 * 34 + 90 + 110 + 8 * 4;
+    const int fixed = 2 * 56 + 3 * 34 + 6 * 4;
     place (presetName, juce::jmax (120, bar.getWidth() - fixed));
     place (undoButton, 56);
     place (redoButton, 56);
     place (aButton, 34);
     place (bButton, 34);
     place (copyAbButton, 34);
-    place (randomButton, 90);
-    place (randomAmount, juce::jmin (110, bar.getWidth()));
 
     // layer bar
     const int lbY = style::titleH + toolbarH;
@@ -561,27 +555,6 @@ void ChromaEditor::importFmBank (juce::Component& target)
         m.showMenuAsync (safe != nullptr ? juce::PopupMenu::Options().withTargetComponent (safe.getComponent())
                                          : juce::PopupMenu::Options().withTargetComponent (&root));
     });
-}
-
-void ChromaEditor::showRandomMenu()
-{
-    const float amt = (float) randomAmount.getValue();
-    juce::PopupMenu m, layers, sections;
-    m.addItem ("Randomizza tutto (Layer attivi + Master FX)", [this, amt] { proc.randomize ({ RandomizeScope::Global }, amt); });
-    for (int l = 0; l < numLayers; ++l)
-        layers.addItem ("Layer " + juce::String (l + 1), [this, amt, l] { proc.randomize ({ RandomizeScope::Layer, l }, amt); });
-    m.addSubMenu ("Randomizza Layer", layers);
-    for (int l = 0; l < numLayers; ++l)
-    {
-        juce::PopupMenu sub;
-        for (const auto& sec : Randomizer::layerSections())
-            sub.addItem (sec, [this, amt, l, sec] { proc.randomize ({ RandomizeScope::Section, l, sec }, amt); });
-        sections.addSubMenu ("Layer " + juce::String (l + 1), sub);
-    }
-    for (const auto& sec : Randomizer::hostSections())
-        sections.addItem (sec, [this, amt, sec] { proc.randomize ({ RandomizeScope::Section, 0, sec }, amt); });
-    m.addSubMenu ("Randomizza sezione", sections);
-    m.showMenuAsync (juce::PopupMenu::Options().withTargetComponent (&randomButton));
 }
 
 void ChromaEditor::showTuningMenu()
