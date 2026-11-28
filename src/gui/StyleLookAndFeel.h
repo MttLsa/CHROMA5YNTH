@@ -18,7 +18,7 @@ const juce::Colour outline { 0xff121212 };
 const juce::Colour track   { 0xff4a4a4a };   // knob / slider track
 const juce::Colour text    { 0xffd0d0d0 };
 const juce::Colour textDim { 0xff8c8c8c };
-const juce::Colour accent  { 0xff4f8cff };   // blue: synth (layer) selection, page tabs, NOTE ASSIGN / GLOBAL SCALE
+const juce::Colour accent  { 0xff4f8cff };   // blue: synth (layer) selection, page tabs, NOTE ASSIGN
 const juce::Colour accent2 { 0xffb4dc3c };   // lime (legacy, unused by the main view)
 const juce::Colour accentG { 0xffeeeeee };   // white: toolbar selections, Master, Macro
 const juce::Colour module  { 0xffff9636 };   // orange: modules and their parameters
