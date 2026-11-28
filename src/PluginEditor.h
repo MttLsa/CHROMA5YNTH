@@ -54,7 +54,6 @@ private:
     void showLayerMenu (int layer, juce::Component&);
     void showZoomMenu();
     void importFmBank (juce::Component&);
-    void showRandomMenu();
     void showTuningMenu();
     void showMidiMenu();
 
@@ -66,9 +65,8 @@ private:
 
     juce::TextButton aboutButton { "About" }, zoomButton { "100%" };
     juce::TextButton presetsButton { "Presets" }, undoButton { "Undo" }, redoButton { "Redo" },
-                     aButton { "A" }, bButton { "B" }, copyAbButton { "A>B" }, randomButton { "Randomize" },
-                     initButton { "Init" }, tuningButton { "Tuning" }, midiButton { "MIDI" };
-    juce::Slider randomAmount { juce::Slider::LinearHorizontal, juce::Slider::NoTextBox };
+                     aButton { "A" }, bButton { "B" }, copyAbButton { "A>B" },
+                     initButton { "Init" }, initAllButton { "Init All" }, tuningButton { "Tuning" }, midiButton { "MIDI" };
     juce::Label presetName;
 
     std::array<std::unique_ptr<ui::LayerTile>, numLayers> tiles;

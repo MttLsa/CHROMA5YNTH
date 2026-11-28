@@ -50,7 +50,7 @@ comuni dei 12 Layer e 256 **Automation Slot**. Clic destro su qualunque controll
 lo slot guida quel parametro interno. Gli ID dei parametri restano stabili tra le versioni.
 
 ## Interfaccia
-- **Header e toolbar**: Presets, Undo/Redo, A/B, A>B, Randomize (+ quantità), Init (solo il synth selezionato),
+- **Header e toolbar**: Presets, Undo/Redo, A/B, A>B, Init (solo il synth selezionato), Init All (tutto),
   Tuning, MIDI, zoom, About.
 - **Barra Synth 1–12**: engine ▾, On, M (mute), S (solo), voci attive e meter. Clic destro: copia/incolla/init, Layer preset.
 - **Schede**: *Engine*, *Voice*, *Modulation*, *Layer FX*, *Master FX*, *Global*. I moduli sono disposti nell'ordine

@@ -15,14 +15,14 @@
 - **Loudness**: each factory preset is rendered offline (note C3, velocity 100, 4 s) and trimmed to −14 LUFS
   short-term max, never above −1 dBTP (**Preset Trim** for Multis, Layer **Trim** for Layer presets).
 
-## Undo/Redo, A/B, Randomize, Init
-- **Undo/Redo** (50 steps): every change becomes a step after 0.4 s of inactivity; preset loading, A/B, Randomize and
+## Undo/Redo, A/B, Init
+- **Undo/Redo** (50 steps): every change becomes a step after 0.4 s of inactivity; preset loading, A/B and
   Init are undoable. Global settings are excluded.
 - **A/B**: two independent states; B starts as a copy of A. **A>B** copies the current state to the other slot.
-- **Randomize** (amount slider): global (active Layers + Master FX), Layer, or section. Never touched: Master Volume,
-  polyphony, Scale, MPE, Global, Macros, Automation Slots, Layer On/Engine/Volume/Mute/Solo/Transpose/ranges.
 - **Init**: resets **only the selected synth** (its On state is kept); the other 11 synths, Master, global settings and
   MIDI mappings stay.
+- **Init All**: resets **every parameter** to factory values: the 12 synths, Master, Macros, Automation Slots,
+  Global settings (Master Tune, oversampling, MPE), tuning and MIDI learn mappings. Undo restores the patch, not the Global settings.
 
 ## MIDI learn
 - Right-click a control → *MIDI Learn*, then move a controller: the CC (any channel) is assigned.

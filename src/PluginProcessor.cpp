@@ -181,11 +181,11 @@ int ChromaProcessor::randomize (const RandomizeScope& scope, float amount, juce:
     return n;
 }
 
-void ChromaProcessor::initAll()
+void ChromaProcessor::initAll (bool keepGlobal)
 {
     history.commit();
     juce::ValueTree empty (state.state.getType());
-    restoreState (empty, true);
+    restoreState (empty, keepGlobal);
     synth.resetAll();
     currentPresetName = "Init";
     commitHistory();
