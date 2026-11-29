@@ -8,7 +8,7 @@ A Layer that is off uses no CPU. Switching engine keeps the previous engine's pa
 
 ## Signal flow
 ```
-Engine → Filter → Layer FX → GLOBAL SCALE → Layer mixer   (×12 Layer)
+Engine → Filter → Layer FX → Layer mixer   (×12 Layer)
 → Sum → Master FX → Master Filter → Master Volume → Limiter
 ```
 The final limiter is true-peak (4×, look-ahead) with a −1 dBTP ceiling; its latency is reported to the host.
@@ -25,20 +25,6 @@ assigned synth. NOTE ASSIGN does not retune: it assigns notes to synths.
 
 - **NOTE ASSIGN off** (header switch): every active synth plays every note (classic layering).
 - Factory Multis assign Synth 1 to C, Synth 2 to C#, … Synth 12 to B.
-
-## GLOBAL SCALE
-**Real-time** pitch correction of each synth's output (after the Layer FX) towards the notes of the chosen scale (the
-Ableton Live scale list, root C–B). Useful when automation or modulation physically changes the pitch of the sound
-(FM ratio, wavetable position, Pitch…): the sound is pulled continuously and smoothly to the nearest scale note. It
-does not change parameters, only the sound. Audio engine and pitch recognition are the same as Groovulation's MELODIC
-modules (polyphonic phase vocoder + YIN fundamental detection).
-
-- **Mode Poly**: every spectral component moves to the nearest scale note (chords, inharmonic sounds).
-- **Mode Mono**: detects the fundamental and shifts the whole sound by the same interval: harmonic timbre preserved
-  (monophonic leads and basses).
-- **Amount**: strength (0 % = original sound). **Smooth**: width of the transition between two notes (0 % = hard
-  step, higher = softer glide). Accuracy ≈ 1 cent on a steady tone.
-- Latency ≈ 64 ms while on (reported to the DAW, which compensates it on playback); off = no latency, no CPU.
 
 ## MPE
 Per-note pitch (48 st bend range in MPE), Pressure and Slide (CC74). Lower/Upper zone via the **MPE Zone** parameter
@@ -57,9 +43,9 @@ the slot then drives that internal parameter. Parameter IDs are stable across ve
   right, then top to bottom): on the Engine tab the **Filter** is the last module of the chain; in FM6 each operator
   sits next to its envelope (Op 1 – Op 1 Env, …); in Wavetable each OSC sits next to its Advanced module; in PD each
   Line is followed by its Distortion and PD Env.
-- **Colours**: orange = modules and parameters; blue = selected synth and tab, NOTE ASSIGN, GLOBAL SCALE; white =
+- **Colours**: orange = modules and parameters; blue = selected synth and tab, NOTE ASSIGN; white =
   selected toolbar buttons, Master and Macro.
-- **Master column**: L/R meters, Master Volume, Polyphony, 8 Macros, NOTE ASSIGN and GLOBAL SCALE.
+- **Master column**: L/R meters, Master Volume, Polyphony, 8 Macros, NOTE ASSIGN.
 - **Mode-dependent controls** appear only when relevant: SuperSaw controls only with the SuperSaw wave, Pulse Width
   only with Pulse, Unison Detune/Spread/Pan only with Unison > 1, Glide Time/Mode/Curve only with Glide on, LFO Rate
   or Division according to Sync, FM operator Ratio or Fixed Hz according to its mode.

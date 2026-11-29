@@ -6,7 +6,7 @@
 - **Layer preset** (`.c5layer`): a single synth (common + engine parameters), loadable into any slot 1–12.
 - Library: `~/Library/Audio/Presets/TMFU audiovibe/CHROMA5YNTH/{Multi,Layer}`; favourites in `favourites.txt`.
 - Browser (**Presets** button): Multi/Layer, search (all words over name, category, author, tags), category/tag/author
-  filters, favourites, Save / Load (double-click) / Rename / Delete / Import / Export.
+  filters, favourites, Save / Load (a single click or the arrow keys load the preset at once) / Rename / Delete / Import / Export.
 - **Factory presets**: **24 Multis** using all 12 synths with NOTE ASSIGN (Synth 1 = C, Synth 2 = C#, … Synth 12 = B):
   the 12 synths of a Multi share a sound family but each has its own character/timbre/filter. The list starts with
   *01 Bass Multi*, then Pad, Synth, Lead, Keys, Pluck, Chord, Percussive, Bell, Organ, Strings, Brass and 12 free

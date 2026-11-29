@@ -123,8 +123,6 @@ ChromaEditor::ChromaEditor (ChromaProcessor& p) : AudioProcessorEditor (p), proc
     scalePanel->setDisplay (std::move (kb), 78);
     root.addAndMakeVisible (*scalePanel);
 
-    gscalePanel = ui::makeHostSection (ctx, "Global Scale", "Global Scale", style::accent);
-    root.addAndMakeVisible (*gscalePanel);
 
     // ---- overlays
     wtEditor = std::make_unique<WavetableEditor> (p.getSynth());
@@ -232,7 +230,7 @@ void ChromaEditor::layoutRoot()
     wtEditor->setBounds (body.getUnion (right));
     browser->setBounds (body.getUnion (right));
 
-    for (auto* panel : { masterPanel.get(), macroPanel.get(), scalePanel.get(), gscalePanel.get() })
+    for (auto* panel : { masterPanel.get(), macroPanel.get(), scalePanel.get() })
     {
         const int h = panel->heightFor (right.getWidth());
         panel->setBounds (right.removeFromTop (h));
@@ -459,7 +457,6 @@ void ChromaEditor::refreshControls()
     masterPanel->refresh();
     macroPanel->refresh();
     scalePanel->refresh();
-    gscalePanel->refresh();
     keyboard->refresh();
 }
 

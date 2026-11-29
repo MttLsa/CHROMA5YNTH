@@ -19,6 +19,7 @@ public:
     std::function<void()> onClose, onLoaded;
 
 private:
+    bool selectingInternally = false;   // programmatic selection (refresh, save): do not load
     int getNumRows() override { return (int) shown.size(); }
     void paintListBoxItem (int row, juce::Graphics&, int w, int h, bool selected) override;
     void selectedRowsChanged (int row) override;

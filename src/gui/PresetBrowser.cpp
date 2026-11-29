@@ -73,7 +73,7 @@ PresetBrowser::PresetBrowser (ChromaProcessor& p) : proc (p)
     for (auto* c : std::initializer_list<juce::Component*> { &name, &author, &tags, &category }) addAndMakeVisible (*c);
 
     addButton (saveB, "Salva lo stato corrente come preset (sovrascrive un preset con lo stesso nome).", [this] { save(); });
-    addButton (loadB, "Carica il preset selezionato (doppio clic sulla lista).", [this] { loadSelected(); });
+    addButton (loadB, "Carica il preset selezionato (basta un clic sulla lista o le frecce della tastiera).", [this] { loadSelected(); });
     addButton (renameB, "Rinomina il preset selezionato con il nome indicato.", [this] { renameSelected(); });
     addButton (deleteB, "Elimina il preset selezionato.", [this] { deleteSelected(); });
     addButton (importB, "Importa un file preset nella libreria.", [this] { importPreset(); });
@@ -117,6 +117,7 @@ void PresetBrowser::refilter()
     f.favouritesOnly = favFilter.getToggleState();
     const auto keep = selected() != nullptr ? selected()->file : juce::File();
     shown = proc.getPresets().filter (f);
+    const juce::ScopedValueSetter<bool> quiet (selectingInternally, true);   // re-selection after filtering: no load
     list.updateContent();
     list.deselectAllRows();
     for (size_t i = 0; i < shown.size(); ++i)
@@ -158,6 +159,7 @@ void PresetBrowser::selectedRowsChanged (int)
         author.setText (s->meta.author, false);
         tags.setText (s->meta.tags.joinIntoString (", "), false);
         category.setText (s->meta.category, juce::dontSendNotification);
+        if (! selectingInternally) loadSelected();   // single click or arrow keys load the preset
     }
 }
 
@@ -192,6 +194,7 @@ void PresetBrowser::save()
     if (kind() == PresetKind::Multi) proc.saveMultiPreset (m);
     else proc.saveLayerPreset (targetLayer.getSelectedId() - 1, m);
     refresh();
+    const juce::ScopedValueSetter<bool> quiet (selectingInternally, true);
     for (size_t i = 0; i < shown.size(); ++i)
         if (shown[i].meta.name == m.name) list.selectRow ((int) i);
     if (onLoaded) onLoaded();

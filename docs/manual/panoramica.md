@@ -8,7 +8,7 @@ Un Layer spento non usa CPU. Cambiare engine conserva i parametri dell'engine pr
 
 ## Flusso del segnale
 ```
-Engine → Filter → Layer FX → GLOBAL SCALE → Layer mixer   (×12 Layer)
+Engine → Filter → Layer FX → Layer mixer   (×12 Layer)
 → Somma → Master FX → Master Filter → Master Volume → Limiter
 ```
 Il limiter finale è true-peak (4×, look-ahead) con tetto a −1 dBTP; la sua latenza è comunicata alla DAW.
@@ -25,20 +25,6 @@ scritto il numero del synth assegnato. NOTE ASSIGN non intona: assegna le note a
 
 - **NOTE ASSIGN spento** (interruttore nell'intestazione): ogni synth attivo suona tutte le note (layering classico).
 - I Multi di fabbrica assegnano il Synth 1 al Do, il Synth 2 al Do#, … il Synth 12 al Si.
-
-## GLOBAL SCALE
-Correzione d'intonazione **in tempo reale** sull'uscita di ogni synth (dopo le Layer FX), verso le note della scala
-scelta (le stesse scale di Ableton Live, tonica Do–Si). Utile quando automazioni o modulazioni cambiano fisicamente il
-pitch del suono (es. Ratio FM, posizione wavetable, Pitch): il suono viene "attratto" in modo continuo e graduale sulla
-nota di scala più vicina. Non modifica i parametri, solo il suono. Motore audio e riconoscimento del pitch sono gli
-stessi dei moduli MELODIC di Groovulation (phase vocoder polifonico + rilevamento YIN della fondamentale).
-
-- **Mode Poly**: ogni componente dello spettro viene spostata sulla nota di scala più vicina (accordi, suoni inarmonici).
-- **Mode Mono**: riconosce la fondamentale e sposta tutto il suono dello stesso intervallo: timbro armonico intatto
-  (ideale per lead e bassi monofonici).
-- **Amount**: forza della correzione (0 % = suono originale). **Smooth**: larghezza della transizione tra due note
-  (0 % = scatto netto, valori alti = passaggio più morbido). Precisione ≈ 1 cent su un suono stabile.
-- Latenza ≈ 64 ms quando è attivo (comunicata alla DAW, che la compensa in riproduzione); spento = zero latenza e zero CPU.
 
 ## MPE
 Pitch per nota (bend range 48 st in MPE), Pressure e Slide (CC74). Zona Lower/Upper con il parametro **MPE Zone** (Master).
@@ -57,9 +43,9 @@ lo slot guida quel parametro interno. Gli ID dei parametri restano stabili tra l
   del segnale (da sinistra a destra, poi dall'alto in basso): nella scheda Engine il **Filter** è l'ultimo modulo della
   catena; in FM6 ogni operatore ha accanto il suo inviluppo (Op 1 – Op 1 Env, …); in Wavetable ogni OSC ha accanto il
   suo modulo Advanced; in PD ogni Line è seguita dalla sua Distortion e dal suo PD Env.
-- **Colori**: arancione = moduli e parametri; blu = synth e scheda selezionati, NOTE ASSIGN e GLOBAL SCALE;
+- **Colori**: arancione = moduli e parametri; blu = synth e scheda selezionati, NOTE ASSIGN;
   bianco = pulsanti della barra in alto selezionati, Master e Macro.
-- **Colonna Master**: meter L/R, Master Volume, Polyphony, 8 Macro, NOTE ASSIGN e GLOBAL SCALE.
+- **Colonna Master**: meter L/R, Master Volume, Polyphony, 8 Macro, NOTE ASSIGN.
 - **Controlli che dipendono da una modalità** compaiono solo quando servono: per esempio i parametri SuperSaw solo con
   la forma SuperSaw, Pulse Width solo con Pulse, Unison Detune/Spread/Pan solo con Unison > 1, Glide Time/Mode/Curve
   solo con Glide acceso, Rate o Division dell'LFO secondo Sync, Ratio o Fixed Hz dell'operatore FM secondo la modalità.
