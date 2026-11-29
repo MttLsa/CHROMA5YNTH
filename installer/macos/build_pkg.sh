@@ -19,7 +19,10 @@ PB=/usr/libexec/PlistBuddy
 for KIND in vst3 au; do
   pkgbuild --analyze --root "$WORK/$KIND" "$WORK/$KIND-components.plist"
   N=$($PB -c "Print" "$WORK/$KIND-components.plist" | grep -c "BundleIsRelocatable" || true)
-  for ((i = 0; i < N; i++)); do $PB -c "Set :$i:BundleIsRelocatable false" "$WORK/$KIND-components.plist"; done
+  for ((i = 0; i < N; i++)); do
+    $PB -c "Set :$i:BundleIsRelocatable false" "$WORK/$KIND-components.plist"
+    $PB -c "Set :$i:BundleIsVersionChecked false" "$WORK/$KIND-components.plist"   # always overwrite, even at equal version
+  done
 done
 
 pkgbuild --root "$WORK/vst3" --component-plist "$WORK/vst3-components.plist" --identifier "$BUNDLE.vst3" --version "$VERSION" --install-location / "$WORK/vst3.pkg"
