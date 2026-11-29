@@ -13,7 +13,7 @@ mkdir -p "$WORK/vst3/Library/Audio/Plug-Ins/VST3" "$WORK/au/Library/Audio/Plug-I
 cp -R "$ART/VST3/$PRODUCT.vst3" "$WORK/vst3/Library/Audio/Plug-Ins/VST3/"
 cp -R "$ART/AU/$PRODUCT.component" "$WORK/au/Library/Audio/Plug-Ins/Components/"
 
-# VST3 and AU share the same CFBundleIdentifier (JUCE BUNDLE_ID): with relocatable bundles (pkgbuild default)
+# VST3 and AU used to share the same CFBundleIdentifier (now .vst3 / .component, set by the CI): with relocatable bundles (pkgbuild default)
 # Installer "relocates" the VST3 onto the existing .component and only the AU survives. Force fixed paths.
 PB=/usr/libexec/PlistBuddy
 for KIND in vst3 au; do

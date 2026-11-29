@@ -44,6 +44,18 @@ jobs:
         run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES="x86_64;arm64" -DPython3_EXECUTABLE="$(python -c 'import sys;print(sys.executable)')"
       - name: Build
         run: cmake --build build --config Release -j3
+      - name: Per-format bundle identifiers
+        # VST3 and AU must not share CFBundleIdentifier: Live's plug-in scanner loads the AU first and then gets the
+        # cached AU bundle back for the VST3 (same identifier), so the VST3 is silently rejected.
+        run: |
+          A="build/${PLUGIN}_artefacts/Release"
+          plutil -replace CFBundleIdentifier -string com.tmfuaudiovibe.chroma5ynth.vst3 "$A/VST3/${PLUGIN}.vst3/Contents/Info.plist"
+          plutil -replace CFBundleIdentifier -string com.tmfuaudiovibe.chroma5ynth.component "$A/AU/${PLUGIN}.component/Contents/Info.plist"
+          for b in "$A/VST3/${PLUGIN}.vst3" "$A/AU/${PLUGIN}.component"; do
+            codesign --force --deep --sign - "$b"
+            plutil -extract CFBundleIdentifier raw "$b/Contents/Info.plist"
+            codesign --verify --deep --strict "$b"
+          done
       - name: Tests
         run: ctest --test-dir build -C Release --output-on-failure
       - name: QA report (CPU 12 layers / 36 voices, automation, host state)
