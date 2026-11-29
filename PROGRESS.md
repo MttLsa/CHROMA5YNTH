@@ -143,4 +143,4 @@
 - Toolbar: nuovo pulsante **Init All** (tutti i parametri ai valori di fabbrica, Global/tuning/MIDI learn compresi; `initAll (false)`), tolto **Randomize** (+ slider) dalla GUI (motore Randomizer e test invariati). Manuale IT/EN aggiornato. 131/131 test verdi.
 - Preset browser: un clic o le frecce della tastiera caricano subito il preset (selezioni interne di refresh/save non caricano).
 - GLOBAL SCALE eliminato: 6 parametri host (master.yaml), ScaleCorrector/Scales, third_party Signalsmith, test_gscale, pannello GUI, manuale IT/EN; latenza = solo limiter. 128/128 test verdi.
-- VST3 non visto da Live 12.4.6 (Ventura, Intel): scansione fallita (scanstate 3) anche senza moduleinfo.json; bundle, firma ad-hoc, ID parametri (0 collisioni), stack (<128 KB) verificati OK. Aperto: serve crash report dello scanner.
+- VST3 non visto da Live 12.4.6 (Ventura, Intel, scanstate 3 senza log; pluginval sul Mac utente SUCCESS): JUCE riportato a 8.0.4 come gli altri plugin TMFU (in prova).
